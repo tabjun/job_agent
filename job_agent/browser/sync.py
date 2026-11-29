@@ -69,6 +69,15 @@ def resume_editor(site, url):
     if site == "linkedin":
         # Profile edit forms open as routes over the profile page.
         return bool(re.match(r"^/in/[^/]+/edit/(intro|forms/[a-z-]+)", path))
+    # Current editors observed on 2026-11-30: Jobkorea edits at /resume/edit/<rNo>,
+    # Saramin at /zf_user/member/resume-manage/edit. Saramin's path contains
+    # "manage", so it is matched before the list/manage guard below.
+    current = {
+        "jobkorea": r"^/resume/edit/[0-9a-z]+/?$",
+        "saramin": r"^/zf_user/member/resume-manage/edit/?$",
+    }
+    if site in current and re.match(current[site], path):
+        return True
     if any(
         token in path
         for token in ["login", "signin", "apply", "manage", "list", "resumemng"]

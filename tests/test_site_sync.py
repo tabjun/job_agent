@@ -602,10 +602,23 @@ class WorkerTests(unittest.TestCase):
         )
         for path in ["/in/fixture/edit/intro/", "/in/fixture/edit/forms/summary/new/"]:
             self.assertTrue(resume_editor("linkedin", "https://www.linkedin.com" + path))
+        # 2026-11-30 실화면 편집 주소
+        self.assertTrue(
+            resume_editor("jobkorea", "https://www.jobkorea.co.kr/resume/edit/10000001")
+        )
+        self.assertTrue(
+            resume_editor(
+                "saramin",
+                "https://www.saramin.co.kr/zf_user/member/resume-manage/edit?res_idx=1",
+            )
+        )
         for site, path in [
             ("wanted", "/cv/list"),
             ("catch", "/Member/ResumeList"),
             ("saramin", "/zf_user/resume/resume-manage"),
+            ("saramin", "/zf_user/member/resume-manage/lookup-status"),
+            ("jobkorea", "/resume/write"),
+            ("jobkorea", "/User/ResumeMng/File"),
             ("wanted", "/jobs/apply"),
             ("incruit", "/login"),
             ("linkedin", "/feed/"),
