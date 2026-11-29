@@ -375,4 +375,4 @@
 - `AGENTS.md` 경력 간접명에서 API 게이트웨이를 빼고 보안 업무 자동화를 내부 보안 AX로 바꿨다(사용자 결정).
 - 플랫폼 동작 관찰: 잡코리아 새 편집 화면은 항목 편집창의 '저장'이 바로 서버에 반영된다. 잡코리아 첨부 '등록'·삭제 뒤 브라우저 알림 창이 뜨면 탭이 멈출 수 있어 alert/confirm 처리가 필요하다. 사람인 새 편집 화면도 항목별 편집창 '저장'으로 반영된다. 캐치는 필수 항목이 비면 '미완성 이력서 저장' 창이 뜬다. 원티드는 실제 입력 후 포커스를 옮겨야 자동 저장·'작성 완료'가 활성화된다(기존 관찰 재확인).
 - 검증: `python -m unittest tests.test_site_sync` 14개 OK, 전체 `python -m unittest discover -s tests` 224개 OK(4 skip). 실제 사이트 자동 저장은 실행하지 않았다.
-- 배포: `sync.py`는 로컬 연결 도구 ZIP에 포함되므로 공개 사이트 재배포가 필요하다. 이번 작업에서는 배포하지 않았고 사용자 확인 후 진행한다.
+- 배포: `sync.py`는 로컬 연결 도구 ZIP에 포함되므로 사용자 요청으로 재배포했다. allowlist export(`result/hosting/sync-c072a67`, 61파일, `.vercel`만 제외)를 dry-run으로 검수하고, 연결 도구 ZIP(98파일)에 개인 자료·세션이 없음을 확인한 뒤 기존 프로젝트에 production 배포했다(`dpl_9YvEo6oNd2Yh3Aiq3kRf9iVYuszG`, READY). 고정 주소 https://job-agent-resume-web.vercel.app 의 HTML·`app.js`·`cloud.js`·연결 도구 ZIP 해시가 export와 일치하고, '플랫폼 이력서 전환' 화면의 6개 플랫폼 선택과 콘솔 오류 없음을 확인했다.
